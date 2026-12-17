@@ -1,0 +1,72 @@
+# Cross-Modal Retrieval on Flickr8k — default experiment configuration
+seed: 42
+data_dir: data
+results_dir: results
+figures_dir: figures
+num_threads: 8            # torch CPU threads
+
+# Main (improved) model: CLIP ViT-B/32 (OpenAI weights) + FAISS
+main_model:
+  arch: ViT-B-32
+  pretrained: openai
+  template: "{}"          # text prompt template applied to captions
+batch_size: 64
+
+# Baseline 1: classical (colour histogram + SIFT bag-of-words  <->  TF-IDF, linked with CCA)
+classical:
+  sift_vocab: 512
+  sift_max_desc_per_img: 200
+  img_size: 256
+  pca_dim: 256
+  cca_dim: 128
+  cca_reg: 0.1
+  cca_power: 4.0
+  tune_grid:              # tuned on the VAL split (fair baseline)
+    dim: [32, 64, 128, 256]
+    reg: [0.01, 0.1, 0.5]
+    power: [0.0, 1.0, 4.0]
+
+# Baseline 2: small dual encoder (CNN + GRU) trained from scratch with InfoNCE
+scratch:
+  img_size: 112
+  embed_dim: 256
+  epochs: 25
+  batch_size: 128
+  lr: 0.002
+  augment: true
+
+# Improvement 2: residual adapters on top of frozen CLIP features (transfer learning)
+adapter:
+  hidden: 512
+  epochs: 30
+  batch_size: 256
+  lr: 0.0005
+  alpha_init: 0.1
+
+# Ablations
+ablations:
+  backbones:              # A1 backbone size / pre-training data
+    - [RN50, openai]
+    - [ViT-B-32, openai]
+    - [ViT-B-32, laion2b_s34b_b79k]
+    - [ViT-B-16, openai]
+    - [ViT-L-14, openai]
+  templates:              # A2 prompt template wording
+    - "{}"
+    - "a photo of {}"
+    - "a picture of {}"
+    - "a blurry photo of {}"
+    - "{} ."
+  faiss:                  # A3 FAISS index type (gallery = all 8091 Flickr8k images)
+    - {type: flat}
+    - {type: ivf, nlist: 64, nprobe: 1}
+    - {type: ivf, nlist: 64, nprobe: 4}
+    - {type: ivf, nlist: 64, nprobe: 16}
+    - {type: hnsw, M: 32, efSearch: 16}
+    - {type: hnsw, M: 32, efSearch: 64}
+    - {type: pq, m: 32, nbits: 8}
+    - {type: ivfpq, nlist: 64, nprobe: 8, m: 32, nbits: 8}
+  train_fractions: [0.05, 0.1, 0.25, 0.5, 1.0]   # A4 amount of training data (adapter & scratch)
+
+failures:
+  n_random: 40            # random failures drawn (seeded) for manual inspection

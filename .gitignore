@@ -1,0 +1,11 @@
+data/
+results/quick/
+results/run_full.log
+figures/failures/random_sample/
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+*.pt
+presentation/node_modules/
+presentation/package-lock.json

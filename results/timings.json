@@ -1,0 +1,11 @@
+{
+  "classical_features": 1.1545979000075022,
+  "classical_fit_colour hist only": 16.22573599999305,
+  "classical_fit_SIFT-BoW only": 39.487060200001,
+  "classical_fit_colour + SIFT-BoW": 40.40291140000045,
+  "scratch_train": 1974.6191162000032,
+  "clip_encode_train": 0.07257709999976214,
+  "clip_encode_val": 0.00955789998988621,
+  "clip_encode_test": 0.010482300000148825,
+  "adapter_train": 16.79366910000681
+}

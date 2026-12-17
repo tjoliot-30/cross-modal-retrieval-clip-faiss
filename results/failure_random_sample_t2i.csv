@@ -1,0 +1,41 @@
+query_caption_idx,rank,caption,tags
+1535,2,A black and white dog plays in the water .,colour;dog;sport/action
+1183,2,A girl 's hair streams behind her as she swings,spatial
+3378,7,A person stands in a snowy area looking down .,
+3825,10,A man among steep and snowy mountains .,
+2835,6,A dog biting the tail of a cow .,dog
+3865,2,A man displays a photograph .,short caption (<=6 words)
+2220,2,A dark-skinned man in a green shirt with a green scarf looking at an electronic device .,colour;sport/action
+2177,12,A dog running with tongue hanging out .,dog;sport/action
+3552,4,A man windsurfs in the ocean .,
+4236,2,"A large , black dog is practicing attacking a culprit on a uniformed man .",colour;dog
+1325,3,A cyclist is airborne over a jump in a public skate and bike park .,sport/action
+2915,4,A black dog with his pink tongue sticking out running on the beach with a white dog wearing a red collar .,colour;dog;sport/action
+3050,5,A baby is dressed up in pink gear and staring while an adult holds her steady .,colour
+4746,27,A snowboarder is in midair doing a trick .,
+660,5,A man skiing down a hill .,sport/action
+1225,10,a boy wearing a white shirt and pink shoelaces jumping on a railing,colour;sport/action
+2273,95,A dog trots with a ball in its mouth .,dog
+2703,4,a group of children playing with a dog,counting;dog;sport/action
+4739,41,Several people are playing outside in the water .,counting;sport/action
+3460,35,A brown dog jumps through three hoops .,counting;colour;dog;sport/action
+1495,2,A brown and white dog stands outside while it snows .,colour;dog
+4173,9,bird is taking off out of the water,
+3310,2,A little girl in a swing laughs .,
+2973,4,People examine equipment .,short caption (<=6 words)
+293,4,a black dog walks on the sand .,colour;dog
+4763,2,A man in black swim trunks diving into the water,colour;sport/action
+3207,3,Brown and white dog runs through brush .,colour;dog;sport/action
+2826,2,A small black dog chasing a small fluffy brown dog just above water .,colour;spatial;dog
+2100,4,"A brown and white pitbull , with a black collar , is about to leap over a branch",colour
+1082,3,Two small children are twirling sparkling rope .,counting
+2722,7,A man is doing tricks with a bicycle at a skate park .,
+870,17,A couple are walking along a street while the man carries a toddler over one shoulder .,counting
+1455,2,A group of people sit at a table in front of a large building .,counting;spatial
+4077,2,A brown dog with a purple Frisbee in its mouth .,colour;dog
+4556,3,Some people ride their kayaks down the river .,
+1422,7,The boy is whispering in the girls ear .,
+265,3,A couple is walking down the sidewalk .,counting
+4310,21,A boy points .,short caption (<=6 words)
+1160,11,A boy is outside jumping over a flower bush on a skateboard .,sport/action
+1228,7,A skateboarder is balancing on the rail of stairs .,

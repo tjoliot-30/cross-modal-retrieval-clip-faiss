@@ -1,0 +1,7 @@
+{
+  "members": [
+    {"name": "Timothée JOLIOT", "id": "A", "role": "data pipeline, CLIP + FAISS retrieval, ablations A1 & A3, live demo"},
+    {"name": "Member 2 (to fill)", "id": "B", "role": "baselines B1 (classical CCA) & B2 (CNN+GRU from scratch), ablation A4"},
+    {"name": "Member 3 (to fill)", "id": "C", "role": "CLIP adapter, ablation A2, failure analysis, README & figures"}
+  ]
+}

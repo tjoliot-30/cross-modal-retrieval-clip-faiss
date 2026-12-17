@@ -1,0 +1,77 @@
+# Failure cases analysed in the README / video.
+# Selection protocol (python -m cmr.failures): a fixed random permutation (seed 42) of all test queries is walked and
+# the first 40 Text->Image and 10 Image->Text R@1 misses of CLIP ViT-B/32 zero-shot are kept
+# (results/failure_random_sample_*.csv, figures/failures/random_sample/). We inspected all 50 by hand and kept ONE
+# representative per distinct failure type — not the worst ranks (ranks below go from 7 to 95).
+# `idx` = caption index (t2i) or image index (i2t) in the Flickr8k test split.
+- mode: t2i
+  idx: 2273
+  type: Under-specified query / near-duplicates
+  figure: failures/case1_under_specified_query_near_duplicates.png
+  short: "“A dog trots with a ball in its mouth” — #2 and #5 also match; the labelled image (HDR-stylised) is rank 95."
+  why: >-
+    The caption is generic and Flickr8k contains dozens of dogs carrying balls or toys: retrieved images #2 and #5 match
+    the sentence, yet count as errors because only one image is labelled relevant (false negatives of the benchmark).
+    The ground-truth photo is also heavily HDR-processed and its “ball” is an unusual toy, a small domain shift for CLIP.
+  fix: >-
+    Report R@5/R@10 and use benchmarks with multiple positives (e.g. ECCV-Caption); for users, encourage more specific
+    queries or diversify the result list.
+- mode: t2i
+  idx: 3460
+  type: Counting
+  figure: failures/case2_counting.png
+  short: "“A brown dog jumps through three hoops” — CLIP returns dogs jumping over agility bars."
+  why: >-
+    CLIP captures “dog + jump + obstacle” but neither the number (three) nor the exact object (hoops vs bars): images
+    with any jumping dog score almost as high. Contrastive pre-training on alt-text rarely requires counting (L3 s.36).
+  fix: >-
+    Re-rank the top-k with an open-vocabulary detector that counts the queried objects (Grounding DINO, L2), or fine-tune
+    with hard negatives that differ only in number.
+- mode: t2i
+  idx: 870
+  type: Composition / multiple entities
+  figure: failures/case3_composition_multiple_entities.png
+  short: "“A couple walk along a street while the man carries a toddler over one shoulder” — only “people on a street” is matched."
+  why: >-
+    The global embedding keeps the dominant scene (people walking in a street) and loses the relation between entities
+    (man – carries – toddler – over shoulder). In the ground truth the toddler is small and partly occluded, so the
+    key cue is weak. A single vector behaves like a bag of concepts (L3 s.37).
+  fix: >-
+    Re-rank with a cross-attention image–text matching model (e.g. BLIP ITM) or region-level matching (embed detected
+    people/objects separately).
+- mode: t2i
+  idx: 1225
+  type: Small object + attribute binding
+  figure: failures/case4_small_object_attribute_binding.png
+  short: "“A boy wearing a white shirt and pink shoelaces jumping on a railing” — white shirts win, pink laces ignored."
+  why: >-
+    All retrieved images contain a boy in a white shirt jumping; the discriminative details (pink shoelaces, railing) are
+    a few pixels at 224×224 and are not bound to the right object. The ground truth (a skateboarder grinding a rail) is
+    found at rank 10.
+  fix: >-
+    Higher resolution / smaller patches (ViT-B/16 or L/14 improve R@1 in ablation A1), multi-crop embeddings, or an
+    attribute-aware re-ranker.
+- mode: i2t
+  idx: 991
+  type: Dataset prior vs action (image-to-text)
+  figure: failures/case5_dataset_prior_vs_action_image_to_text.png
+  short: "Greyhound sniffing the snow → captions about greyhounds racing on a track."
+  why: >-
+    CLIP recognises the breed, and in Flickr8k almost every greyhound caption is about racing: the strong breed→racing
+    association outweighs what the dog is actually doing (sniffing the snow). The correct captions mention the action
+    and are ranked 15th.
+  fix: >-
+    Fine-tune on in-domain pairs with diverse actions (our adapter raises R@1 on action captions from 45% to 53%), or
+    add hard negatives that share the object but differ in the action.
+- mode: t2i
+  idx: 1422
+  type: Fine-grained interaction
+  figure: failures/case6_fine_grained_interaction.png
+  short: "“The boy is whispering in the girl's ear” — hugs and kisses between two people are returned."
+  why: >-
+    Whispering, kissing and hugging look alike at the embedding level (two faces close together): CLIP retrieves close
+    interactions but cannot tell which one. The child in the ground truth wears a hat and scarf, so “girl” is also
+    hard to verify — label and appearance ambiguity add up.
+  fix: >-
+    Larger backbones help on fine-grained semantics (A1), but reliable verb distinctions need models trained with
+    verb-focused hard negatives or a VLM re-ranker.
